@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'app.api',
+    "drf_spectacular",
+
 ]
 
 MIDDLEWARE = [
@@ -116,6 +118,7 @@ REST_FRAMEWORK = {
     'DEFAULT_PARSER_CLASSES': [
         'rest_framework.parsers.JSONParser',
     ],
+  'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 # Logging configuration
@@ -146,4 +149,11 @@ LOGGING = {
         'handlers': ['console'],
         'level': app_settings.log_level,
     },
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'XYZ App API',
+    'DESCRIPTION': 'APIs for XYZ app',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
 }
